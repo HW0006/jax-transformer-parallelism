@@ -1,0 +1,281 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Robot Crew That Learned to Share the Work</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: a single notebook page (chalkboard in dark mode); each idea is one doodle plus two or three short sentences */
+:root {
+  --paper: #FDFDF9; --rule: #D6E4F2; --margin: #F2C2C2;
+  --ink: #2A2E39; --soft: #5E6573;
+  --blue: #2F6FD0; --green: #2C9455; --red: #D2463A; --yellow: #E9A91E; --purple: #7A5BC8;
+  --blue-fill: #DCE8FA; --green-fill: #DDF2E4; --red-fill: #FADEDA; --yellow-fill: #FCEFCB; --purple-fill: #E7E0F7;
+  --hand: "Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  --title: "Caveat", "Patrick Hand", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #1E2B27; --rule: #263832; --margin: #4A3434; --ink: #EEEEE4; --soft: #B5BDB6;
+  --blue: #84B2F5; --green: #7FD39C; --red: #F59284; --yellow: #F5CF6B; --purple: #BBA7F2;
+  --blue-fill: #29405A; --green-fill: #24443A; --red-fill: #4D302E; --yellow-fill: #4A4128; --purple-fill: #3A3354;
+  color-scheme: dark; }
+body {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  color: var(--ink); font-family: var(--hand); font-size: 20px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; display: grid; gap: 52px; position: relative; }
+h1, h2 { font-family: var(--title); font-weight: 700; margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
+h2 { font-size: 2.2rem; color: var(--blue); }
+p { margin: 0; max-width: 60ch; }
+section, header { display: grid; gap: 14px; }
+.sub { color: var(--soft); font-size: 1.15rem; }
+mark { background: var(--yellow-fill); color: inherit; padding: 0 4px; border-radius: 3px; }
+.say { font-family: ui-monospace, Menlo, monospace; font-size: .8em; background: var(--blue-fill); padding: 1px 6px; border-radius: 4px; }
+.doodle { overflow-x: auto; }
+.doodle svg { display: block; width: 100%; min-width: 520px; height: auto; color: var(--ink); }
+svg text { font-family: var(--hand); fill: var(--ink); font-size: 17px; }
+svg .small { font-size: 14px; fill: var(--soft); }
+svg .big { font-family: var(--title); font-size: 26px; font-weight: 700; }
+svg .ink { stroke: var(--ink); stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .f-paper { fill: var(--paper); }
+svg .f-blue { fill: var(--blue-fill); } svg .f-green { fill: var(--green-fill); } svg .f-red { fill: var(--red-fill); }
+svg .f-yellow { fill: var(--yellow-fill); } svg .f-purple { fill: var(--purple-fill); }
+svg .s-blue { stroke: var(--blue); } svg .s-green { stroke: var(--green); } svg .s-red { stroke: var(--red); } svg .s-purple { stroke: var(--purple); }
+svg .t-blue { fill: var(--blue); } svg .t-green { fill: var(--green); } svg .t-red { fill: var(--red); } svg .t-purple { fill: var(--purple); }
+svg .solid-ink { fill: var(--ink); }
+svg .solid-yellow { fill: var(--yellow); } svg .solid-green { fill: var(--green); } svg .solid-red { fill: var(--red); }
+svg .dash { stroke-dasharray: 8 6; }
+.grown-up { border-top: 2px dashed var(--rule); padding-top: 24px; color: var(--soft); font-size: 1rem; display: grid; gap: 8px; }
+.grown-up b { color: var(--ink); font-weight: normal; text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+</style>
+
+<!-- shared "pencil wobble" filter for the doodles -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
+<main>
+  <header>
+    <h1>The Robot Crew That Learned to Share the Work</h1>
+    <p class="sub">How four little robots split up one big job, explained with doodles.</p>
+  </header>
+
+  <!-- 1 -->
+  <section>
+    <h2>1. One robot, too much homework</h2>
+    <p>There's a little robot that reads letters and guesses what comes next, over and over, until it's learned to write. But its homework pile — all the guessing and all the math — can get way too big for just one robot to carry alone.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="One small robot stands next to a huge teetering stack of papers, looking worried.">
+        <g filter="url(#wob)">
+          <rect x="260" y="40" width="130" height="18" class="ink f-yellow" transform="rotate(-2 325 49)"/>
+          <rect x="255" y="62" width="130" height="18" class="ink f-yellow" transform="rotate(2 320 71)"/>
+          <rect x="262" y="84" width="130" height="18" class="ink f-yellow" transform="rotate(-1 327 93)"/>
+          <rect x="258" y="106" width="130" height="18" class="ink f-yellow" transform="rotate(1 323 115)"/>
+          <rect x="263" y="128" width="130" height="18" class="ink f-yellow" transform="rotate(-2 328 137)"/>
+          <rect x="257" y="150" width="130" height="18" class="ink f-yellow" transform="rotate(2 322 159)"/>
+          <!-- little red robot, worried -->
+          <line x1="110" y1="152" x2="110" y2="172" class="ink"/><circle cx="110" cy="146" r="6" class="ink solid-red"/>
+          <rect x="80" y="172" width="60" height="50" rx="8" class="ink f-red"/>
+          <circle cx="98" cy="194" r="6" class="ink f-paper"/><circle cx="122" cy="194" r="6" class="ink f-paper"/>
+          <path d="M96,210 q14,-6 28,0" class="ink"/>
+        </g>
+        <text x="325" y="24" text-anchor="middle" class="big">the homework</text>
+        <text x="110" y="236" text-anchor="middle" class="small">one little robot</text>
+        <text x="110" y="128" text-anchor="middle" class="small">uh oh...</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2. Trick one: make copies, split the orders</h2>
+    <p>Make several copies of the exact same robot. Give each copy a different slice of homework to grade on its own. Then everyone huddles up, <mark>averages their notes</mark>, and every copy updates its brain the same way — so they stay identical twins.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Three identical robots each hold a different slice of homework, then huddle in the middle to average their notes." >
+        <g filter="url(#wob)">
+          <rect x="30" y="140" width="40" height="30" rx="4" class="ink f-yellow"/>
+          <rect x="300" y="140" width="40" height="30" rx="4" class="ink f-yellow"/>
+          <rect x="560" y="140" width="40" height="30" rx="4" class="ink f-yellow"/>
+          <!-- three robots -->
+          <g>
+            <line x1="50" y1="78" x2="50" y2="98" class="ink"/><circle cx="50" cy="72" r="5" class="ink solid-red"/>
+            <rect x="26" y="98" width="48" height="40" rx="7" class="ink f-red"/>
+            <circle cx="40" cy="116" r="5" class="ink f-paper"/><circle cx="60" cy="116" r="5" class="ink f-paper"/>
+          </g>
+          <g>
+            <line x1="320" y1="78" x2="320" y2="98" class="ink"/><circle cx="320" cy="72" r="5" class="ink solid-red"/>
+            <rect x="296" y="98" width="48" height="40" rx="7" class="ink f-red"/>
+            <circle cx="310" cy="116" r="5" class="ink f-paper"/><circle cx="330" cy="116" r="5" class="ink f-paper"/>
+          </g>
+          <g>
+            <line x1="580" y1="78" x2="580" y2="98" class="ink"/><circle cx="580" cy="72" r="5" class="ink solid-red"/>
+            <rect x="556" y="98" width="48" height="40" rx="7" class="ink f-red"/>
+            <circle cx="570" cy="116" r="5" class="ink f-paper"/><circle cx="590" cy="116" r="5" class="ink f-paper"/>
+          </g>
+          <path d="M70,185 L270,205" class="ink s-blue dash"/>
+          <path d="M340,185 L300,205" class="ink s-blue dash"/>
+          <path d="M580,185 L350,205" class="ink s-blue dash"/>
+          <circle cx="300" cy="212" r="22" class="ink f-blue"/>
+        </g>
+        <text x="50" y="30" text-anchor="middle" class="small">copy 1</text>
+        <text x="320" y="30" text-anchor="middle" class="small">copy 2</text>
+        <text x="580" y="30" text-anchor="middle" class="small">copy 3</text>
+        <text x="300" y="217" text-anchor="middle" class="small">average</text>
+      </svg>
+    </div>
+    <p class="small" style="font-family:var(--hand);color:var(--soft)">This is <mark>data parallelism</mark> — same brain, different slices of the batch, averaged together every step.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3. Trick two: cut ONE worksheet into strips</h2>
+    <p>Instead of copying the whole robot, cut a single giant worksheet into vertical strips. Each robot only ever owns its own strip. They each solve their strip <mark>alone, with no talking</mark> — and only add their answers together at the very end.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 220" role="img" aria-label="One worksheet is cut into three colored vertical strips, one per robot, and their answers are added together at the end with a plus sign." >
+        <g filter="url(#wob)">
+          <rect x="40" y="30" width="80" height="140" class="ink f-blue"/>
+          <rect x="130" y="30" width="80" height="140" class="ink f-green"/>
+          <rect x="220" y="30" width="80" height="140" class="ink f-purple"/>
+          <path d="M340,100 h40 M378,90 l12,10 l-12,10" class="ink"/>
+          <text x="420" y="108" class="big t-red">+</text>
+          <rect x="460" y="70" width="140" height="60" rx="10" class="ink f-yellow"/>
+        </g>
+        <text x="80" y="20" text-anchor="middle" class="small">robot A's strip</text>
+        <text x="170" y="20" text-anchor="middle" class="small">robot B's strip</text>
+        <text x="260" y="20" text-anchor="middle" class="small">robot C's strip</text>
+        <text x="530" y="105" text-anchor="middle">one answer!</text>
+        <text x="80" y="195" text-anchor="middle" class="small">solved alone</text>
+        <text x="170" y="195" text-anchor="middle" class="small">solved alone</text>
+        <text x="260" y="195" text-anchor="middle" class="small">solved alone</text>
+      </svg>
+    </div>
+    <p class="small" style="font-family:var(--hand);color:var(--soft)">This is <mark>tensor parallelism</mark> — one big matrix multiply, cut into column strips, with a single add-up at the end.</p>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4. Trick three: the assembly line</h2>
+    <p>Line four robots up, and give each one <mark>just one step</mark> of a longer recipe. The first bakes, the second frosts, the third sprinkles, the fourth boxes it up. One cake flows through all four; while it does, a new cake can already be starting at step one.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 230" role="img" aria-label="Four robots in a row, each doing one step of making a cake, with a cake moving down the line and a new cake starting at step one while the first is still finishing." >
+        <g filter="url(#wob)">
+          <rect x="10" y="150" width="620" height="4" class="ink"/>
+          <g><line x1="80" y1="88" x2="80" y2="108" class="ink"/><circle cx="80" cy="82" r="5" class="ink solid-red"/><rect x="56" y="108" width="48" height="42" rx="7" class="ink f-red"/><circle cx="70" cy="127" r="5" class="ink f-paper"/><circle cx="90" cy="127" r="5" class="ink f-paper"/></g>
+          <g><line x1="240" y1="88" x2="240" y2="108" class="ink"/><circle cx="240" cy="82" r="5" class="ink solid-green"/><rect x="216" y="108" width="48" height="42" rx="7" class="ink f-green"/><circle cx="230" cy="127" r="5" class="ink f-paper"/><circle cx="250" cy="127" r="5" class="ink f-paper"/></g>
+          <g><line x1="400" y1="88" x2="400" y2="108" class="ink"/><circle cx="400" cy="82" r="5" class="ink solid-yellow"/><rect x="376" y="108" width="48" height="42" rx="7" class="ink f-yellow"/><circle cx="390" cy="127" r="5" class="ink f-paper"/><circle cx="410" cy="127" r="5" class="ink f-paper"/></g>
+          <g><line x1="560" y1="88" x2="560" y2="108" class="ink"/><circle cx="560" cy="82" r="5" class="ink s-purple"/><rect x="536" y="108" width="48" height="42" rx="7" class="ink f-purple"/><circle cx="550" cy="127" r="5" class="ink f-paper"/><circle cx="570" cy="127" r="5" class="ink f-paper"/></g>
+          <circle cx="240" cy="190" r="16" class="ink f-yellow"/>
+          <circle cx="80" cy="190" r="16" class="ink f-paper dash"/>
+        </g>
+        <text x="80" y="58" text-anchor="middle" class="small">bake</text>
+        <text x="240" y="58" text-anchor="middle" class="small">frost</text>
+        <text x="400" y="58" text-anchor="middle" class="small">sprinkle</text>
+        <text x="560" y="58" text-anchor="middle" class="small">box it</text>
+        <text x="240" y="216" text-anchor="middle" class="small">cake #1, on step 2</text>
+        <text x="80" y="216" text-anchor="middle" class="small">cake #2, just starting</text>
+      </svg>
+    </div>
+    <p class="small" style="font-family:var(--hand);color:var(--soft)">This is <mark>pipeline parallelism</mark>. One catch: right at the very start and the very end, some robots are stuck waiting with nothing to do yet — that little bit of waiting is called a <mark>bubble</mark>, and the only fix is sending more cakes through so the waiting is a smaller slice of the whole day.</p>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5. A clever way to pass notes</h2>
+    <p>When every robot needs to share its answer with every other robot, shouting to everyone at once is expensive. A smarter way: stand in a <mark>circle</mark>, and each robot only ever passes one small slice to the robot right next to it. Go around the circle twice, and somehow everyone ends up knowing the total — using far less shouting than you'd think.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Four robots stand in a circle, each passing a small slice of paper to the robot on their right, going around the circle." >
+        <g filter="url(#wob)">
+          <circle cx="320" cy="130" r="95" class="ink dash" style="stroke-width:1.4"/>
+          <g><line x1="320" y1="4" x2="320" y2="20" class="ink"/><circle cx="320" cy="-2" r="5" class="ink solid-red" transform="translate(0,6)"/><rect x="296" y="20" width="48" height="40" rx="7" class="ink f-red"/></g>
+          <g><line x1="446" y1="130" x2="462" y2="130" class="ink"/><circle cx="470" cy="130" r="5" class="ink solid-green"/><rect x="422" y="110" width="48" height="40" rx="7" class="ink f-green"/></g>
+          <g><line x1="320" y1="240" x2="320" y2="256" class="ink"/><circle cx="320" cy="262" r="5" class="ink t-blue"/><rect x="296" y="200" width="48" height="40" rx="7" class="ink f-blue"/></g>
+          <g><line x1="194" y1="130" x2="178" y2="130" class="ink"/><circle cx="170" cy="130" r="5" class="ink t-purple"/><rect x="150" y="110" width="48" height="40" rx="7" class="ink f-purple"/></g>
+          <path d="M340,56 Q400,80 426,116" class="ink s-red" style="stroke-width:2"/>
+          <path d="M424,154 Q400,190 344,208" class="ink s-green" style="stroke-width:2"/>
+          <path d="M300,212 Q240,190 206,154" class="ink s-blue" style="stroke-width:2"/>
+          <path d="M198,112 Q222,76 296,56" class="ink s-purple" style="stroke-width:2"/>
+        </g>
+        <text x="320" y="246" text-anchor="middle" class="small" style="display:none"></text>
+        <text x="320" y="14" text-anchor="middle" class="small">robot 1</text>
+        <text x="470" y="106" text-anchor="middle" class="small">robot 2</text>
+        <text x="320" y="252" text-anchor="middle" class="small">robot 3</text>
+        <text x="170" y="106" text-anchor="middle" class="small">robot 4</text>
+        <text x="320" y="135" text-anchor="middle" class="t-red">passing slices</text>
+        <text x="320" y="155" text-anchor="middle" class="small">around the circle</text>
+      </svg>
+    </div>
+    <p class="small" style="font-family:var(--hand);color:var(--soft)">This is a <mark>ring all-reduce</mark>, and it's the one piece of this project built entirely by hand instead of borrowed from a library. It's the same trick real data centers use to combine answers across thousands of computers without flooding the network.</p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6. An honest confession</h2>
+    <p>There's no robot factory here — just one laptop. So instead of real robots, the computer was told to <mark>pretend</mark> it was four separate little computers talking to each other. That's enough to check that every plan above actually gives the right answer, and to count exactly how many notes get passed around. It is <em>not</em> enough to prove the robots would really work faster side by side — that part stays an honest "we don't know yet, we never had real robots to time."</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 210" role="img" aria-label="One laptop wearing four tiny robot masks on sticks, with a thought bubble saying pretend mode." >
+        <g filter="url(#wob)">
+          <rect x="230" y="80" width="180" height="110" rx="10" class="ink f-paper"/>
+          <rect x="250" y="98" width="140" height="74" rx="4" class="ink" style="stroke-width:1.6"/>
+          <rect x="60" y="30" width="46" height="40" rx="18" class="ink f-red"/>
+          <line x1="83" y1="70" x2="83" y2="110" class="ink"/>
+          <rect x="190" y="20" width="46" height="40" rx="18" class="ink f-green"/>
+          <line x1="213" y1="60" x2="213" y2="110" class="ink"/>
+          <rect x="404" y="20" width="46" height="40" rx="18" class="ink f-purple"/>
+          <line x1="427" y1="60" x2="427" y2="110" class="ink"/>
+          <rect x="534" y="30" width="46" height="40" rx="18" class="ink f-yellow"/>
+          <line x1="557" y1="70" x2="557" y2="110" class="ink"/>
+        </g>
+        <text x="320" y="135" text-anchor="middle" class="big">1 laptop</text>
+        <text x="83" y="22" text-anchor="middle" class="small">"device 1"</text>
+        <text x="213" y="12" text-anchor="middle" class="small">"device 2"</text>
+        <text x="427" y="12" text-anchor="middle" class="small">"device 3"</text>
+        <text x="557" y="22" text-anchor="middle" class="small">"device 4"</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <h2>7. The report card</h2>
+    <p>Every trick above got checked against the honest, no-tricks answer before it was trusted — and the amount of waiting in the assembly line matched the exact formula for it, down to the ninth decimal place.</p>
+    <div class="doodle">
+      <svg viewBox="0 0 640 240" role="img" aria-label="A report card listing five checks, all with green checkmarks." >
+        <g filter="url(#wob)">
+          <rect x="150" y="14" width="340" height="206" rx="8" class="ink f-paper"/>
+          <path d="M170,56 h300" class="ink"/>
+          <rect x="176" y="72" width="20" height="20" class="ink"/>
+          <rect x="176" y="108" width="20" height="20" class="ink"/>
+          <rect x="176" y="144" width="20" height="20" class="ink"/>
+          <rect x="176" y="180" width="20" height="20" class="ink"/>
+          <path d="M179,82 l6,7 l12,-16 M179,118 l6,7 l12,-16 M179,154 l6,7 l12,-16 M179,190 l6,7 l12,-16" class="ink s-green" style="stroke-width:3"/>
+        </g>
+        <text x="320" y="44" text-anchor="middle" class="big">Crew's Report Card</text>
+        <text x="210" y="88">Copies trick matches exactly</text>
+        <text x="210" y="124">Strips trick matches exactly</text>
+        <text x="210" y="160">Assembly line matches exactly</text>
+        <text x="210" y="196">Circle-passing matches exactly</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>The big idea</h2>
+    <p>One robot can get overwhelmed. So: copy it and split the orders, or cut one big job into strips, or line robots up in an assembly line. Whichever trick you pick, check it against the honest no-tricks answer before you trust it — and <mark>be honest about what you actually tested</mark>.</p>
+  </section>
+
+  <footer class="grown-up">
+    <p><b>For grown-ups:</b> this explains <span class="say">jax-transformer-parallelism</span>, a decoder-only GPT written from scratch in raw JAX (no Flax/Haiku), paired with three parallelism strategies — data parallelism (<span class="say">pmap</span> + gradient all-reduce), tensor parallelism (Megatron-style column/row-sharded attention and MLP), and pipeline parallelism (a GPipe-style fill-drain schedule built from <span class="say">jax.lax.scan</span> + <span class="say">ppermute</span>) — plus a ring all-reduce implemented from scratch on <span class="say">jax.lax.ppermute</span> instead of calling <span class="say">jax.lax.psum</span>. Every strategy is verified against a single-device reference using JAX's CPU multi-device simulation (<span class="say">XLA_FLAGS=--xla_force_host_platform_device_count=N</span>); the pipeline's empirically-counted bubble fraction matches the textbook <span class="say">(P-1)/(M+P-1)</span> formula to the 9th decimal place. The project also includes training-dynamics ablations (LR schedule, gradient clipping, 3 seeds each) and a FLOP/memory/communication-volume analysis cross-checked against XLA's own cost model. The "honest confession" above is load-bearing: no real GPU cluster was used, so every claim in the repo is a correctness check or a byte/FLOP count, never a timing comparison. Public repo: <span class="say">github.com/HW0006/jax-transformer-parallelism</span>.</p>
+  </footer>
+</main>
+
+</body></html>
