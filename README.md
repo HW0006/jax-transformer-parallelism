@@ -154,9 +154,11 @@ The model, the three parallelism strategies and the ring all-reduce were written
 - **Transformer:** Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser and Illia Polosukhin (2017). *Attention Is All You Need.* NeurIPS. https://arxiv.org/abs/1706.03762
 - **Tensor parallelism (column/row-parallel layers):** Mohammad Shoeybi, Mostofa Patwary, Raul Puri, Patrick LeGresley, Jared Casper and Bryan Catanzaro (2019). *Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism.* https://arxiv.org/abs/1909.08053
 - **Pipeline parallelism (micro-batched):** Yanping Huang, Youlong Cheng, Ankur Bapna, Orhan Firat, Mia Xu Chen, Dehao Chen, HyoukJoong Lee, Jiquan Ngiam, Quoc V. Le, Yonghui Wu and Zhifeng Chen (2019). *GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism.* NeurIPS. https://arxiv.org/abs/1811.06965
+- **Initialization (GPT-2 style, scaled residual projections):** Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei and Ilya Sutskever (2019). *Language Models are Unsupervised Multitask Learners.* OpenAI.
 - **Ring all-reduce:** Pitch Patarasuk and Xin Yuan (2009). *Bandwidth optimal all-reduce algorithms for clusters of workstations.* Journal of Parallel and Distributed Computing, 69(2), 117–124.
 - **Framework:** James Bradbury, Roy Frostig, Peter Hawkins, Matthew James Johnson, Chris Leary, Dougal Maclaurin, George Necula, Adam Paszke, Jake VanderPlas, Skye Wanderman-Milne and Qiao Zhang (2018). *JAX: composable transformations of Python+NumPy programs.* https://github.com/jax-ml/jax
 - **Data:** Tiny Shakespeare (text from the works of William Shakespeare), prepared by Andrej Karpathy (2015) for *char-rnn.* https://github.com/karpathy/char-rnn
+- **Character tokenizer and batching:** follow the common pattern from Andrej Karpathy's *nanoGPT* (2022, https://github.com/karpathy/nanoGPT) and his "Let's build GPT" lecture; this project re-implements them in JAX.
 
 Related reading (not used in this code) / 延伸閱讀（本專案程式未使用）:
 - Andrej Karpathy (2025). *nanochat: The best ChatGPT that $100 can buy.* GitHub. https://github.com/karpathy/nanochat
