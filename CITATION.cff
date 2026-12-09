@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you find this project helpful, please cite it as below."
+title: "A from-scratch transformer, trained and parallelized three ways, in raw JAX"
+authors:
+  - family-names: "Wang"
+    given-names: "Han Yu (Heidi)"
+date-released: 2026-11-26
+url: "https://github.com/HW0006/jax-transformer-parallelism"
+repository-code: "https://github.com/HW0006/jax-transformer-parallelism"

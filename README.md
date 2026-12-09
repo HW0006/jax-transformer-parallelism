@@ -161,6 +161,22 @@ The model, the three parallelism strategies and the ring all-reduce were written
 Related reading (not used in this code) / 延伸閱讀（本專案程式未使用）:
 - Karpathy, A. (2025). *nanochat: The best ChatGPT that $100 can buy.* GitHub. https://github.com/karpathy/nanochat
 
+
+## Cite / 引用
+
+If you find this project helpful, please cite it as:
+如果這個專案對你有幫助，請這樣引用：
+
+```bibtex
+@misc{wang2026jaxtransformer,
+  author = {Han Yu (Heidi) Wang},
+  title = {A from-scratch transformer, trained and parallelized three ways, in raw JAX},
+  year = {2026},
+  publisher = {GitHub},
+  url = {https://github.com/HW0006/jax-transformer-parallelism}
+}
+```
+
 ---
 
 © 2026 Han Yu (Heidi) Wang · First published 2026-11-26 · License: MIT (see [LICENSE](LICENSE))
