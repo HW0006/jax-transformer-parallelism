@@ -144,3 +144,7 @@ python3 -m experiments.run_analysis      # FLOP/memory/communication analysis ->
 ## What this project is not
 
 It is not a claim of distributed-training speedup (no real multi-device hardware was used — see the constraint stated at the top), not a large-scale model (818K parameters, char-level, single machine), and not a production training system. It is a from-scratch, correctness-verified, quantitatively-analyzed demonstration of the specific mechanics of how transformers are trained and parallelized: architecture, training dynamics, data/tensor/pipeline parallelism, and a hand-written collective.
+
+---
+
+© 2026 Han Yu (Heidi) Wang · First published 2026-11-26 · License: MIT (see [LICENSE](LICENSE))
