@@ -145,6 +145,22 @@ python3 -m experiments.run_analysis      # FLOP/memory/communication analysis ->
 
 It is not a claim of distributed-training speedup (no real multi-device hardware was used — see the constraint stated at the top), not a large-scale model (818K parameters, char-level, single machine), and not a production training system. It is a from-scratch, correctness-verified, quantitatively-analyzed demonstration of the specific mechanics of how transformers are trained and parallelized: architecture, training dynamics, data/tensor/pipeline parallelism, and a hand-written collective.
 
+
+## References / 參考資料
+
+The model, the three parallelism strategies and the ring all-reduce were written from scratch in this project. They follow these published ideas, and the training text comes from the dataset below.
+模型、三種平行化方法與環狀全歸約都是在本專案中從零寫成，依循以下已發表的方法；訓練文字來自下列資料集。
+
+- **Transformer:** Vaswani, A., et al. (2017). *Attention Is All You Need.* NeurIPS. https://arxiv.org/abs/1706.03762
+- **Tensor parallelism (column/row-parallel layers):** Shoeybi, M., et al. (2019). *Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism.* https://arxiv.org/abs/1909.08053
+- **Pipeline parallelism (micro-batched):** Huang, Y., et al. (2019). *GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism.* NeurIPS. https://arxiv.org/abs/1811.06965
+- **Ring all-reduce:** Patarasuk, P., & Yuan, X. (2009). *Bandwidth optimal all-reduce algorithms for clusters of workstations.* Journal of Parallel and Distributed Computing, 69(2), 117–124.
+- **Framework:** Bradbury, J., et al. (2018). *JAX: composable transformations of Python+NumPy programs.* https://github.com/jax-ml/jax
+- **Data:** Tiny Shakespeare, from Karpathy, A. (2015). *char-rnn.* https://github.com/karpathy/char-rnn
+
+Related reading (not used in this code) / 延伸閱讀（本專案程式未使用）:
+- Karpathy, A. (2025). *nanochat: The best ChatGPT that $100 can buy.* GitHub. https://github.com/karpathy/nanochat
+
 ---
 
 © 2026 Han Yu (Heidi) Wang · First published 2026-11-26 · License: MIT (see [LICENSE](LICENSE))
